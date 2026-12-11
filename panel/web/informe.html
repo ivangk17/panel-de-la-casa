@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101A2E">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="informe.css">
+<title>Informe de velocidad</title>
+</head>
+<body class="informe">
+<header class="inf-cabecera">
+  <p class="no-imprimir"><a class="volver" href="index.html">Volver al panel</a></p>
+  <h1>Velocidad de internet</h1>
+  <nav class="meses" aria-label="Elegir el mes">
+    <button id="mes-anterior" class="boton chico no-imprimir" type="button" aria-label="Mes anterior">‹</button>
+    <p id="mes-titulo" class="mes-titulo">…</p>
+    <button id="mes-siguiente" class="boton chico no-imprimir" type="button" aria-label="Mes siguiente">›</button>
+  </nav>
+  <p id="inf-plan" class="inf-plan"></p>
+</header>
+
+<main class="inf-cuerpo">
+  <p id="inf-aviso" class="aviso" hidden></p>
+
+  <dl id="resumen" class="resumen"></dl>
+
+  <figure class="inf-grafico">
+    <svg id="inf-svg" role="img" aria-labelledby="inf-svg-titulo" viewBox="0 0 900 320"></svg>
+    <figcaption id="inf-svg-titulo"></figcaption>
+  </figure>
+
+  <section aria-labelledby="t-tabla">
+    <h2 id="t-tabla" class="inf-subtitulo">Todas las mediciones del mes</h2>
+    <div class="tabla-caja">
+      <table class="inf-tabla">
+        <thead>
+          <tr><th scope="col">Día</th><th scope="col">Hora</th><th scope="col">Bajada</th><th scope="col">Del plan</th>
+              <th scope="col">Subida</th><th scope="col">Demora</th><th scope="col">Cómo</th></tr>
+        </thead>
+        <tbody id="inf-filas"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p id="inf-pie" class="inf-pie"></p>
+  <p class="no-imprimir"><button id="imprimir" class="boton" type="button">Imprimir o guardar como PDF</button></p>
+</main>
+
+<script src="informe.js"></script>
+</body>
+</html>

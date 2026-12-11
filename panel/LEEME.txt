@@ -1,0 +1,94 @@
+﻿PANEL DE LA CASA
+================
+Muestra quién está conectado al Wi-Fi (con nombres que podés cambiar), la velocidad de
+internet de cada día y un botón para reiniciar el router. Corre en esta compu y lo abrís
+desde la compu o desde el celu como una app más.
+
+ABRIRLO
+  En esta compu:  doble clic en el ícono "Casa" del escritorio (o http://localhost:8765).
+                  Si se borra el ícono: doble clic en crear-icono.bat
+  En el celu:     http://IP-DE-TU-COMPU:8765  (con el celu en el Wi-Fi de casa)
+  Arranca solo cuando entrás a Windows. Si la compu está apagada, la app muestra los
+  últimos datos que vio y el botón "Abrir el router".
+  Para cambiarle el nombre a un equipo: tocalo.
+
+VIGILANTE DEL WI-FI
+  - Cada 5 minutos mira quién está conectado. Si aparece un equipo que nunca se vio, te
+    llega una notificación de Windows (tocala y se abre el panel). Para probarla:
+    doble clic en probar-aviso.bat
+  - Informe del mes: en el panel, "Ver el informe del mes". Compara la bajada de cada día
+    con lo contratado (plan_mbps en config.json, hoy 100). Con "Imprimir o guardar como
+    PDF" lo guardás para mandárselo al proveedor.
+  - Para no recibir avisos: en config.json poné "avisar_equipos_nuevos": false y reiniciá.
+
+QUIÉN PUEDE USAR LOS BOTONES (PIN DE LA CASA)
+  - Mirar el panel lo puede cualquiera conectado al Wi-Fi de casa.
+  - Los botones (reiniciar, cortar internet, cambiar nombres, medir...) solo esta compu y los
+    equipos autorizados con el PIN de la casa.
+  - Para elegirlo: abrí el panel en esta compu > Acciones > "Elegir PIN para otros equipos".
+    En esa misma ventana ves los equipos autorizados y los podés quitar.
+  - En el celu (o en otra compu), la primera vez que tocás un botón te pide el PIN. Después lo
+    recuerda.
+  - Si alguien pone mal el PIN 5 veces, ese equipo no puede probar por 15 minutos.
+
+CORTARLE INTERNET A UN EQUIPO
+  Tocá el equipo > "Cortarle internet". Se queda en el Wi-Fi pero sin internet hasta que
+  toques "Devolverle internet". Usa el control parental del router. No deja bloquear la
+  compu ni el equipo desde el que lo estás usando.
+
+APP DEL CELU (anda aunque la compu esté apagada)
+  Es el proyecto de la carpeta app-celu. Para instalarla o actualizarla: abrila en Android
+  Studio, enchufá el celu con la depuración USB prendida y tocá Run. La clave del router se
+  guarda solo en el celu (botón "Clave del router").
+  La página de la app es la misma de la carpeta web: Android Studio la toma de ahí al
+  compilar (si hay una carpeta app-celu\app\src\main\assets, ya no se usa y se puede borrar).
+
+REINICIARLO (si se colgó, o después de cambiar config.json)
+  Doble clic en reiniciar-panel.bat
+
+SACARLO
+  1. Doble clic en sacar-panel.bat (lo apaga y deja de arrancar con Windows).
+  2. En el celu: mantené apretado el ícono "Casa" > Desinstalar.
+     En la compu: abrí la app Casa > menú de arriba a la derecha > Desinstalar.
+  3. Si querés, borrá esta carpeta (se pierden los nombres y el historial).
+  Para volver a ponerlo: doble clic en instalar-panel.bat
+
+INSTALARLO EN EL CELU (una sola vez)
+  1. Con el celu en el Wi-Fi de casa, abrí Chrome y escribí en la barra:
+       chrome://flags/#unsafely-treat-insecure-origin-as-secure
+  2. En el cuadro escribí  http://IP-DE-TU-COMPU:8765 , cambiá "Disabled" por "Enabled"
+     y tocá "Relaunch". (Sirve para que funcione como app: abre sin la compu y deja
+     la pantalla prendida mientras carga.)
+  3. Abrí http://IP-DE-TU-COMPU:8765 > menú (tres puntos) > "Instalar app".
+
+SUMAR BOTONES (el aire con un ESP32, el deco, etc.)
+  En config.json, dentro de "acciones": [ ... ], se agrega uno así y se reinicia el panel:
+    {"id": "aire-prender", "titulo": "Prender el aire", "tipo": "http", "icono": "plug",
+     "metodo": "POST", "url": "http://192.168.0.50/prender",
+     "confirmar": "¿Prender el aire?", "mensaje_ok": "Listo, el aire está prendido."}
+  - "url" tiene que ser un equipo de la casa (192.168.0.x).
+  - "confirmar" es opcional: si está, pide confirmación antes.
+  - "tipo": "comando" corre un programa de esta compu:  "comando": ["C:\\ruta\\programa.exe", "arg"]
+  - Iconos: power, speed, link, plug.
+  Lo más fácil: pedíselo a Claude.
+
+DÓNDE ESTÁ CADA COSA
+  config.json       ajustes: cada cuánto mira el router (minutos), hora del speed test, botones
+  datos\            nombres que pusiste, historial de velocidad, equipos autorizados y registro (panel.log)
+  servidor.py, web\ el programa (no hace falta tocarlos)
+
+SEGURIDAD
+  - Solo responde a equipos de la red de casa (192.168.0.x) y a esta compu.
+  - Los botones piden el PIN de la casa en los equipos que no son esta compu (ver arriba).
+  - No ve ni guarda la clave del router: la herramienta de la carpeta "router" la saca del
+    Administrador de credenciales de Windows, como siempre.
+  - Si el router rechaza el login, espera 15 minutos antes de volver a probar (para no bloquearlo).
+  - Mientras usás la página del router (botón "Abrir el router"), el panel no lo consulta por 15 minutos.
+
+SI ALGO NO ANDA
+  - El celu no abre el panel: fijate que la compu esté prendida y el celu en el Wi-Fi de casa.
+    Si el router le cambió la dirección a la compu, la nueva aparece abajo de todo al abrir
+    el panel en la compu.
+  - revisar-red.bat solo mira (no cambia nada) si Windows deja entrar al celu, y lo anota
+    en datos\revision-red.txt para pasárselo a Claude.
+  - Las novedades quedan en datos\panel.log

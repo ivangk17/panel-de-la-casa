@@ -1,0 +1,200 @@
+{
+ "nombre": "Casa",
+ "nota": "Plano de ejemplo. Para tu casa, copiá este archivo como plano.local.json (no se sube al repo), dibujá tus ambientes y poné sus coordenadas en píxeles del dibujo.",
+ "vista": [
+  0,
+  0,
+  800,
+  560
+ ],
+ "router": {
+  "x": 330,
+  "y": 250,
+  "ambiente": "living"
+ },
+ "ambientes": [
+  {
+   "id": "balcon",
+   "nombre": "Balcón",
+   "forma": [
+    [
+     20,
+     20
+    ],
+    [
+     480,
+     20
+    ],
+    [
+     480,
+     110
+    ],
+    [
+     20,
+     110
+    ]
+   ],
+   "etiqueta": [
+    250,
+    65
+   ],
+   "afuera": true
+  },
+  {
+   "id": "living",
+   "nombre": "Living y comedor",
+   "forma": [
+    [
+     20,
+     110
+    ],
+    [
+     480,
+     110
+    ],
+    [
+     480,
+     340
+    ],
+    [
+     20,
+     340
+    ]
+   ],
+   "etiqueta": [
+    250,
+    225
+   ]
+  },
+  {
+   "id": "cocina",
+   "nombre": "Cocina",
+   "forma": [
+    [
+     480,
+     20
+    ],
+    [
+     780,
+     20
+    ],
+    [
+     780,
+     220
+    ],
+    [
+     480,
+     220
+    ]
+   ],
+   "etiqueta": [
+    630,
+    120
+   ]
+  },
+  {
+   "id": "pasillo",
+   "nombre": "Pasillo",
+   "forma": [
+    [
+     480,
+     220
+    ],
+    [
+     780,
+     220
+    ],
+    [
+     780,
+     300
+    ],
+    [
+     480,
+     300
+    ]
+   ],
+   "etiqueta": [
+    630,
+    260
+   ]
+  },
+  {
+   "id": "bano",
+   "nombre": "Baño",
+   "forma": [
+    [
+     480,
+     300
+    ],
+    [
+     620,
+     300
+    ],
+    [
+     620,
+     540
+    ],
+    [
+     480,
+     540
+    ]
+   ],
+   "etiqueta": [
+    550,
+    420
+   ]
+  },
+  {
+   "id": "dormitorio-1",
+   "nombre": "Dormitorio 1",
+   "forma": [
+    [
+     620,
+     300
+    ],
+    [
+     780,
+     300
+    ],
+    [
+     780,
+     540
+    ],
+    [
+     620,
+     540
+    ]
+   ],
+   "etiqueta": [
+    700,
+    420
+   ]
+  },
+  {
+   "id": "dormitorio-2",
+   "nombre": "Dormitorio 2",
+   "forma": [
+    [
+     20,
+     340
+    ],
+    [
+     480,
+     340
+    ],
+    [
+     480,
+     540
+    ],
+    [
+     20,
+     540
+    ]
+   ],
+   "etiqueta": [
+    250,
+    440
+   ]
+  }
+ ]
+}

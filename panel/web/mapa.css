@@ -1,0 +1,82 @@
+/* Mapa del Wi‑Fi: el plano de la casa de noche; cada ambiente se ilumina según cómo llega el Wi‑Fi. */
+.mapa { max-width: 980px; margin: 0 auto; }
+
+.mapa-cabecera h1 {
+  margin: 14px 0 8px;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.05;
+}
+
+.volver { color: var(--rio); font-weight: 700; text-underline-offset: 4px; }
+
+.mapa-intro { color: var(--texto-suave); max-width: 62ch; margin-bottom: 18px; }
+
+.mapa-cuerpo { display: grid; gap: 28px; }
+
+@media (min-width: 900px) {
+  .mapa-cuerpo { grid-template-columns: 3fr 2fr; align-items: start; }
+}
+
+.plano { margin: 0; }
+
+.plano svg { display: block; width: 100%; height: auto; }
+
+.zona { cursor: pointer; outline: none; }
+.zona rect, .zona polygon { stroke: var(--noche); stroke-width: 6; }
+.zona.nada rect, .zona.nada polygon { fill: var(--muro); stroke: var(--marco); }
+.zona.afuera.nada polygon { fill: rgb(23 35 59 / 0.55); }
+.zona.bien rect, .zona.bien polygon { fill: rgb(95 195 216 / 0.55); }
+.zona.justo rect, .zona.justo polygon { fill: rgb(245 184 61 / 0.6); }
+.zona.mal rect, .zona.mal polygon { fill: rgb(240 100 90 / 0.65); }
+.zona.afuera.bien polygon { fill: rgb(95 195 216 / 0.22); }
+.zona.afuera.justo polygon { fill: rgb(245 184 61 / 0.25); }
+.zona.afuera.mal polygon { fill: rgb(240 100 90 / 0.28); }
+.zona:hover rect, .zona:hover polygon, .zona:focus-visible rect, .zona:focus-visible polygon { stroke: var(--texto); }
+
+.nombre-zona { fill: var(--texto); font: 700 30px "Atkinson", sans-serif; pointer-events: none; }
+.router { fill: var(--lampara); stroke: var(--noche); stroke-width: 4; }
+.nombre-router { fill: var(--lampara); font: 700 22px "Atkinson", sans-serif; pointer-events: none; }
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 12px;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.leyenda span { display: inline-flex; align-items: center; gap: 8px; }
+
+.muestra { display: inline-block; width: 16px; height: 16px; border-radius: 3px; }
+.muestra.bien { background: rgb(95 195 216 / 0.75); }
+.muestra.justo { background: rgb(245 184 61 / 0.8); }
+.muestra.mal { background: rgb(240 100 90 / 0.85); }
+.muestra.nada { background: var(--muro); border: 2px solid var(--marco); }
+
+.lista-ambientes { list-style: none; margin: 12px 0 0; padding: 0; border-top: 2px solid var(--marco); }
+
+.item-ambiente { border-bottom: 2px solid var(--marco); padding: 4px 0 10px; }
+.item-ambiente .nota { margin-top: 2px; font-size: 0.92rem; }
+
+.fila-ambiente {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 0 4px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.titulo-ambiente { font-weight: 700; font-size: 1.15rem; }
+.veredicto { font-weight: 700; white-space: nowrap; color: var(--texto-suave); }
+.item-ambiente.bien .veredicto { color: var(--rio); }
+.item-ambiente.justo .veredicto { color: var(--lampara); }
+.item-ambiente.mal .veredicto { color: var(--peligro); }
+
+.resultado-medicion { margin: 0 0 18px; }
+.resultado-medicion p { margin: 0 0 8px; font-weight: 700; }

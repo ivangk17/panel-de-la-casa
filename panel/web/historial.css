@@ -1,0 +1,31 @@
+/* Historial de conexiones */
+.historial { max-width: 820px; margin: 0 auto; }
+.his-cabecera h1 { margin: 14px 0 8px; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; }
+.his-intro { color: var(--texto-suave); max-width: 62ch; margin-bottom: 18px; }
+
+.his-dias { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0 14px; }
+.his-dia { margin: 0; font-size: 1.3rem; text-align: center; flex: 1; }
+.his-dias .boton:disabled { opacity: 0.35; cursor: default; }
+
+.his-escala { display: flex; justify-content: space-between; color: var(--texto-suave); font-size: 0.85rem; padding: 0 2px 4px; border-bottom: 2px solid var(--marco); }
+
+.his-lista, .his-semana { list-style: none; margin: 0; padding: 0; }
+.his-fila { display: grid; gap: 6px; width: 100%; padding: 12px 2px; border: 0; border-bottom: 2px solid var(--marco); background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+.his-fila:hover .his-nombre, .his-fila:focus-visible .his-nombre { text-decoration: underline; text-underline-offset: 3px; }
+.his-arriba { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.his-nombre { font-weight: 700; }
+.his-total { color: var(--texto-suave); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.his-nuevo { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--lampara); color: var(--noche); font-size: 0.8rem; font-weight: 700; }
+.his-tramos { color: var(--texto-suave); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+
+.his-barra { position: relative; height: 14px; border-radius: 4px; overflow: hidden;
+  background: repeating-linear-gradient(to right, var(--muro) 0, var(--muro) calc(25% - 1px), var(--marco) calc(25% - 1px), var(--marco) 25%); }
+.his-barra i { position: absolute; top: 0; bottom: 0; background: var(--rio); border-radius: 3px; }
+.his-ahora { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--lampara); }
+
+.his-vacio { color: var(--texto-suave); margin-top: 18px; }
+
+.his-dialogo { width: min(94vw, 560px); }
+.his-sub { color: var(--texto-suave); }
+.his-semana li { display: grid; gap: 6px; padding: 10px 0; border-bottom: 2px solid var(--marco); }
+.his-dialogo .his-barra { background: repeating-linear-gradient(to right, var(--noche) 0, var(--noche) calc(25% - 1px), var(--marco) calc(25% - 1px), var(--marco) 25%); }

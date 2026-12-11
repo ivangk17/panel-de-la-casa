@@ -1,0 +1,136 @@
+/* Informe del mes: se lee como un documento. En pantalla, oscuro como el panel; al imprimir, papel blanco. */
+.informe {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.inf-cabecera { margin-bottom: 22px; }
+
+.volver {
+  color: var(--rio);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+.inf-cabecera h1 {
+  margin: 14px 0 6px;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.05;
+}
+
+.meses {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.meses .boton { min-width: 48px; font-size: 1.4rem; padding: 4px 12px; }
+
+.mes-titulo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--rio);
+}
+
+.inf-plan {
+  margin-top: 10px;
+  color: var(--texto-suave);
+  max-width: 62ch;
+}
+
+/* resumen: filas de dato, como en un acta */
+.resumen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin: 0 0 26px;
+  border-top: 2px solid var(--marco);
+}
+
+.resumen dt,
+.resumen dd {
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 2px solid var(--marco);
+}
+
+.resumen dt { color: var(--texto-suave); padding-right: 16px; }
+
+.resumen dd {
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .resumen { grid-template-columns: minmax(0, 1fr); }
+  .resumen dt { padding-bottom: 2px; border-bottom: 0; }
+  .resumen dd { text-align: left; padding-top: 0; }
+}
+
+.inf-grafico { margin: 0 0 30px; }
+
+.inf-grafico svg { display: block; width: 100%; height: auto; }
+
+.inf-grafico figcaption {
+  margin-top: 10px;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  max-width: 70ch;
+}
+
+.inf-grafico .barra { fill: var(--rio); }
+.inf-grafico .barra.baja { fill: var(--peligro); }
+.inf-grafico .base { stroke: var(--texto-suave); stroke-width: 2; }
+.inf-grafico .rejilla { stroke: var(--marco); stroke-width: 1; }
+.inf-grafico .plan { stroke: var(--texto); stroke-width: 2; stroke-dasharray: 8 6; }
+.inf-grafico .etiqueta { fill: var(--texto-suave); font: 15px "Atkinson", sans-serif; }
+.inf-grafico .etiqueta-plan { fill: var(--texto); font: 700 15px "Atkinson", sans-serif; }
+.inf-grafico .falla { fill: var(--peligro); font: 700 22px "Atkinson", sans-serif; }
+
+.inf-subtitulo { margin-bottom: 12px; }
+
+.tabla-caja { overflow-x: auto; }
+
+.inf-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.inf-tabla th,
+.inf-tabla td {
+  padding: 9px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--marco);
+  white-space: nowrap;
+}
+
+.inf-tabla th { color: var(--texto-suave); font-weight: 700; }
+.inf-tabla td:nth-child(3), .inf-tabla td:nth-child(4), .inf-tabla td:nth-child(5), .inf-tabla td:nth-child(6),
+.inf-tabla th:nth-child(3), .inf-tabla th:nth-child(4), .inf-tabla th:nth-child(5), .inf-tabla th:nth-child(6) { text-align: right; }
+.inf-tabla tr.con-falla td { color: var(--peligro); }
+
+.inf-pie {
+  margin: 24px 0 18px;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  max-width: 75ch;
+}
+
+@media print {
+  :root {
+    --noche: #ffffff;
+    --muro: #ffffff;
+    --marco: #c9cfd9;
+    --texto: #111827;
+    --texto-suave: #4b5563;
+    --rio: #1f6f8b;
+    --peligro: #b42318;
+  }
+  body { padding: 0; font-size: 11pt; }
+  .no-imprimir { display: none !important; }
+  .mes-titulo { color: var(--texto); }
+  .inf-tabla th, .inf-tabla td { padding: 4px 6px; }
+  .inf-grafico, .resumen { break-inside: avoid; }
+}

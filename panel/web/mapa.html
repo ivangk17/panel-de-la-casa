@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101A2E">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="mapa.css">
+<title>Mapa del Wi‑Fi</title>
+</head>
+<body class="mapa">
+<header class="mapa-cabecera">
+  <p><a class="volver" href="index.html">Volver al panel</a></p>
+  <h1>Mapa del Wi‑Fi</h1>
+  <p id="mapa-intro" class="mapa-intro"></p>
+</header>
+
+<p id="mapa-aviso" class="aviso" hidden></p>
+
+<main class="mapa-cuerpo">
+  <figure class="plano">
+    <svg id="plano" role="group" aria-label="Plano de la casa"></svg>
+    <figcaption class="leyenda">
+      <span><i class="muestra bien"></i>Anda bien</span>
+      <span><i class="muestra justo"></i>Justo</span>
+      <span><i class="muestra mal"></i>Se cae</span>
+      <span><i class="muestra nada"></i>Sin medir</span>
+    </figcaption>
+  </figure>
+
+  <section aria-labelledby="t-ambientes">
+    <h2 id="t-ambientes">Ambientes</h2>
+    <p id="mapa-progreso" class="nota"></p>
+    <ul id="lista-ambientes" class="lista-ambientes"></ul>
+  </section>
+</main>
+
+<dialog id="dlg-medir" class="dialogo" aria-labelledby="dlg-medir-titulo">
+  <h2 id="dlg-medir-titulo"></h2>
+  <p id="dlg-medir-texto"></p>
+  <div id="dlg-medir-resultado" class="resultado-medicion" hidden></div>
+  <div class="dialogo-botones">
+    <button id="dlg-medir-cerrar" class="boton" type="button">Cerrar</button>
+    <button id="dlg-medir-si" class="boton principal" type="button">Medir acá</button>
+  </div>
+</dialog>
+
+<script src="mapa.js"></script>
+</body>
+</html>

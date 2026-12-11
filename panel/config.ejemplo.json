@@ -1,0 +1,10 @@
+{
+  "puerto": 8765,
+  "router_script": "%USERPROFILE%\\router\\router.ps1",
+  "router_url": "https://192.168.0.1",
+  "minutos_entre_consultas": 5,
+  "hora_speedtest": 0,
+  "acciones": [],
+  "plan_mbps": 100,
+  "avisar_equipos_nuevos": true
+}

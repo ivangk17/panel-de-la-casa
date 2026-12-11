@@ -1,0 +1,18 @@
+# datos de cada casa (nunca se suben)
+panel/datos/
+panel/config.json
+panel/web/plano.local.json
+router/respaldo-*/
+router/paginas-*/
+__pycache__/
+*.pyc
+# Android
+app-celu/.gradle/
+app-celu/build/
+app-celu/app/build/
+app-celu/local.properties
+app-celu/.idea/
+*.apk
+*.iml
+# la página de la app sale de panel/web al compilar (no se copia a mano)
+app-celu/app/src/main/assets/

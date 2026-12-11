@@ -1,0 +1,59 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  panel:
+    name: Panel, página y app (motor)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Pruebas del panel y de la app contra el panel
+        run: python -m unittest discover -s tests -v
+
+      - name: Sintaxis de la página (JavaScript)
+        run: for f in panel/web/*.js; do node --check "$f"; done
+
+      - name: Sintaxis de los scripts de Windows (PowerShell)
+        shell: pwsh
+        run: |
+          $errores = 0
+          foreach ($f in Get-ChildItem -Recurse -Include *.ps1) {
+            $e = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$e)
+            foreach ($x in $e) { Write-Host "$($f.Name):$($x.Extent.StartLineNumber): $($x.Message)"; $errores++ }
+          }
+          exit $errores
+
+  app:
+    name: App Android (compila)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Compilar la app
+        working-directory: app-celu
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: La página quedó adentro de la app
+        working-directory: app-celu
+        run: unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -q "assets/web/index.html"

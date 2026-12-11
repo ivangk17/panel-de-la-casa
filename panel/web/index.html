@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101A2E">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="preload" href="fuentes/atkinson-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<title>Casa</title>
+</head>
+<body>
+<header class="cabecera">
+  <h1>Casa</h1>
+  <time id="reloj" class="reloj">--:--</time>
+  <p id="enlace" class="enlace"><span class="punto" aria-hidden="true"></span><span id="enlace-texto">Conectando con la compu…</span></p>
+</header>
+
+<p id="aviso" class="aviso" role="status" hidden></p>
+
+<main class="tablero">
+  <section class="casa" aria-labelledby="t-casa">
+    <div class="titulo-seccion">
+      <h2 id="t-casa">En casa ahora</h2>
+      <p id="cuenta" class="cuenta"></p>
+    </div>
+    <ul id="ventanas" class="ventanas"></ul>
+    <p id="casa-vacia" class="vacio" hidden></p>
+    <details id="se-fueron" class="se-fueron" hidden>
+      <summary id="se-fueron-titulo">Se fueron hace poco</summary>
+      <ul id="ventanas-apagadas" class="ventanas apagadas"></ul>
+    </details>
+    <div class="pie-seccion">
+      <button id="btn-actualizar" class="boton chico" type="button">Actualizar lista</button>
+      <p id="actualizado" class="nota"></p>
+    </div>
+    <p class="pie-grafico"><a class="enlace-informe" href="mapa.html">Mapa del Wi‑Fi de la casa</a></p>
+    <p class="pie-grafico"><a class="enlace-informe" href="seguridad.html">Seguridad de la red</a></p>
+    <p class="pie-grafico"><a class="enlace-informe" href="historial.html">Historial de conexiones</a></p>
+  </section>
+
+  <section class="internet" aria-labelledby="t-internet">
+    <h2 id="t-internet">Internet hoy</h2>
+    <div id="velocidad" class="velocidad">
+      <p class="bajada"><span id="v-bajada" class="numero">--</span> <span class="unidad">Mbps de bajada</span></p>
+      <p class="secundarios">
+        <span><strong id="v-subida">--</strong> Mbps de subida</span>
+        <span><strong id="v-ping">--</strong> ms de demora</span>
+      </p>
+      <p id="v-nota" class="nota"></p>
+    </div>
+    <figure class="grafico">
+      <svg id="grafico" role="img" aria-labelledby="grafico-titulo" viewBox="0 0 600 180" preserveAspectRatio="none"></svg>
+      <figcaption id="grafico-titulo">Bajada de los últimos días</figcaption>
+    </figure>
+    <p class="pie-grafico"><a class="enlace-informe" href="informe.html">Ver el informe del mes</a></p>
+  </section>
+
+  <section class="acciones" aria-labelledby="t-acciones">
+    <h2 id="t-acciones">Acciones</h2>
+    <div id="botones" class="botones"></div>
+    <p id="acceso-nota" class="nota acceso-nota" hidden>Desde este equipo, la primera vez que uses un botón te va a pedir el PIN de la casa.</p>
+    <label id="pantalla-opcion" class="opcion" hidden>
+      <input id="pantalla" type="checkbox">
+      <span>Mantener la pantalla prendida mientras carga</span>
+    </label>
+    <label id="avisos-opcion" class="opcion" hidden>
+      <input id="avisos" type="checkbox">
+      <span>Avisarme si se conecta un equipo nuevo (revisa cada hora)</span>
+    </label>
+  </section>
+</main>
+
+<footer id="pie" class="pie" hidden>
+  <p>Para abrirlo en el celu, con el celu en el Wi‑Fi de casa: <strong id="pie-url"></strong></p>
+</footer>
+
+<dialog id="dlg-confirmar" class="dialogo" aria-labelledby="dlg-confirmar-titulo">
+  <h2 id="dlg-confirmar-titulo"></h2>
+  <p id="dlg-confirmar-texto"></p>
+  <div class="dialogo-botones">
+    <button id="dlg-confirmar-no" class="boton" type="button">Cancelar</button>
+    <button id="dlg-confirmar-si" class="boton principal" type="button">Sí</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-nombre" class="dialogo" aria-labelledby="dlg-nombre-titulo">
+  <h2 id="dlg-nombre-titulo">Nombre del equipo</h2>
+  <label class="campo">
+    <span>¿Cómo querés verlo en el panel?</span>
+    <input id="dlg-nombre-input" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+  </label>
+  <p id="dlg-nombre-detalle" class="nota"></p>
+  <p class="dialogo-extra"><button id="dlg-nombre-bloquear" class="boton chico peligro" type="button" hidden>Cortarle internet</button></p>
+  <div class="dialogo-botones">
+    <button id="dlg-nombre-original" class="boton chico" type="button">Usar el nombre del router</button>
+    <button id="dlg-nombre-cancelar" class="boton" type="button">Cancelar</button>
+    <button id="dlg-nombre-guardar" class="boton principal" type="button">Guardar</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-pin" class="dialogo" aria-labelledby="dlg-pin-titulo">
+  <h2 id="dlg-pin-titulo">PIN de la casa</h2>
+  <p id="dlg-pin-texto"></p>
+  <div id="dlg-pin-campos">
+    <label class="campo">
+      <span>PIN</span>
+      <input id="dlg-pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off">
+    </label>
+    <label class="campo">
+      <span>¿Qué equipo es este?</span>
+      <input id="dlg-pin-equipo" type="text" maxlength="30" placeholder="Ej.: celu de mamá" autocomplete="off">
+    </label>
+    <p id="dlg-pin-error" class="error-campo" role="alert" hidden></p>
+  </div>
+  <div class="dialogo-botones">
+    <button id="dlg-pin-cancelar" class="boton" type="button">Cancelar</button>
+    <button id="dlg-pin-entrar" class="boton principal" type="button">Entrar</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-acceso" class="dialogo" aria-labelledby="dlg-acceso-titulo">
+  <h2 id="dlg-acceso-titulo">Quién puede usar los botones</h2>
+  <p>Mirar el panel lo puede cualquiera conectado al Wi‑Fi de casa. Los botones se pueden usar desde esta compu y desde los equipos que pongan el PIN una vez.</p>
+  <label class="campo">
+    <span id="dlg-acceso-etiqueta">PIN nuevo (de 4 a 8 números)</span>
+    <input id="dlg-acceso-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="new-password">
+  </label>
+  <p id="dlg-acceso-error" class="error-campo" role="alert" hidden></p>
+  <h3 class="dlg-subtitulo">Equipos autorizados</h3>
+  <ul id="dlg-acceso-lista" class="lista-acceso"></ul>
+  <div class="dialogo-botones">
+    <button id="dlg-acceso-cerrar" class="boton" type="button">Cerrar</button>
+    <button id="dlg-acceso-guardar" class="boton principal" type="button">Guardar PIN</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-clave" class="dialogo" aria-labelledby="dlg-clave-titulo">
+  <h2 id="dlg-clave-titulo">Clave del router</h2>
+  <p>Se guarda solo en este celu y se usa cuando la compu está apagada. No se muestra en ningún lado.</p>
+  <label class="campo">
+    <span>Clave del router</span>
+    <input id="dlg-clave-input" type="password" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false">
+  </label>
+  <div class="dialogo-botones">
+    <button id="dlg-clave-borrar" class="boton chico" type="button">Borrar la guardada</button>
+    <button id="dlg-clave-cancelar" class="boton" type="button">Cancelar</button>
+    <button id="dlg-clave-guardar" class="boton principal" type="button">Guardar</button>
+  </div>
+</dialog>
+
+<p id="resultado" class="resultado" role="status" aria-live="polite"></p>
+
+<dialog id="dlg-velocidad" class="dialogo velocimetro" aria-labelledby="vel-titulo">
+  <h2 id="vel-titulo">Velocidad</h2>
+  <p id="vel-donde" class="vel-donde"></p>
+  <dl class="vel-cifras">
+    <div class="vel-cifra bajada"><dt>Bajada</dt><dd><span id="vel-bajada">–</span> <small>Mbps</small></dd></div>
+    <div class="vel-cifra subida"><dt>Subida</dt><dd><span id="vel-subida">–</span> <small>Mbps</small></dd></div>
+    <div class="vel-cifra"><dt>Demora</dt><dd><span id="vel-ping">–</span> <small>ms</small></dd></div>
+  </dl>
+  <div class="vel-medidor">
+    <svg id="vel-svg" viewBox="0 0 300 268" aria-hidden="true"></svg>
+    <div id="vel-lectura" class="vel-lectura" hidden>
+      <span id="vel-numero" class="vel-numero">0</span>
+      <span id="vel-que" class="vel-que">Mbps</span>
+    </div>
+    <button id="vel-empezar" class="vel-empezar" type="button">Empezar</button>
+  </div>
+  <ul id="vel-calidad" class="vel-calidad" hidden></ul>
+  <p id="vel-nota" class="vel-nota">Tarda unos 20 segundos y usa unos 150 MB de internet.</p>
+  <div class="dialogo-botones">
+    <button id="vel-cerrar" class="boton" type="button">Cerrar</button>
+    <button id="vel-otra" class="boton principal" type="button" hidden>Medir de nuevo</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
